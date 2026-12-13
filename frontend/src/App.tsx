@@ -113,7 +113,7 @@ export const App: React.FC = () => {
 
   return (
     <BrowserRouter>
-      <AppShell session={session} />
+      <AppShell key={session.user.id} session={session} />
     </BrowserRouter>
   )
 }

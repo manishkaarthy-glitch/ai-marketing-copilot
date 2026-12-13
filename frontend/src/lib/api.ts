@@ -1,13 +1,20 @@
 import { supabase } from './supabase'
 
-const defaultApiBase =
-  typeof window !== 'undefined' &&
-  window.location.hostname !== 'localhost' &&
-  window.location.hostname !== '127.0.0.1'
-    ? ''
-    : 'http://localhost:8000'
+function resolveApiBase(): string {
+  const isLocalHost =
+    typeof window !== 'undefined' &&
+    (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+  const envBase = (import.meta.env.VITE_API_BASE_URL || '').trim()
+  if (!isLocalHost) {
+    if (!envBase || /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?/i.test(envBase)) {
+      return ''
+    }
+    return envBase.replace(/\/$/, '')
+  }
+  return (envBase || 'http://localhost:8000').replace(/\/$/, '')
+}
 
-const API_BASE = (import.meta.env.VITE_API_BASE_URL ?? defaultApiBase).replace(/\/$/, '')
+const API_BASE = resolveApiBase()
 
 export interface Campaign {
   id: string
