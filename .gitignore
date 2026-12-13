@@ -19,3 +19,6 @@ frontend/dist/
 .vercel/
 *.tsbuildinfo
 *.log
+
+.vercel
+.env*
